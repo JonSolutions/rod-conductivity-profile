@@ -1,0 +1,68 @@
+{
+ "length_m": 0.4,
+ "rho_c_J_per_m3K": 3600000.0,
+ "cold_end": "clamped in a water bath held at room temperature",
+ "heater_end": "x = 0; heat enters through the heater face",
+ "report_grid_m": [
+  0.0,
+  0.019,
+  0.0381,
+  0.0571,
+  0.0761,
+  0.0952,
+  0.1142,
+  0.1332,
+  0.1523,
+  0.1713,
+  0.1903,
+  0.2094,
+  0.2284,
+  0.2474,
+  0.2665,
+  0.2855,
+  0.3045,
+  0.3236
+ ],
+ "thermocouples": [
+  {
+   "channel": "T0",
+   "position_m": 0.0,
+   "logger": "main"
+  },
+  {
+   "channel": "T1",
+   "position_m": 0.055,
+   "logger": "aux-A"
+  },
+  {
+   "channel": "T2",
+   "position_m": 0.0957,
+   "logger": "aux-B"
+  },
+  {
+   "channel": "T3",
+   "position_m": 0.1351,
+   "logger": "aux-A"
+  },
+  {
+   "channel": "T4",
+   "position_m": 0.1645,
+   "logger": "aux-A"
+  },
+  {
+   "channel": "T5",
+   "position_m": 0.2278,
+   "logger": "main"
+  },
+  {
+   "channel": "T6",
+   "position_m": 0.2485,
+   "logger": "main"
+  },
+  {
+   "channel": "T7",
+   "position_m": 0.3236,
+   "logger": "aux-B"
+  }
+ ]
+}

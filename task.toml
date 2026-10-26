@@ -1,0 +1,45 @@
+schema_version = "1.4"
+artifacts = ["/app/estimate.py"]
+
+[task]
+name = "afterquery/rod-conductivity-profile"
+version = "1.0.0"
+description = "Recover the thermal conductivity profile along a heated rod from raw thermocouple logs, accurately enough to predict its response to new heating schedules."
+authors = [{ name = "Yasharth Singh", email = "yasharthsingh1777@gmail.com" }]
+keywords = ["inverse-heat-conduction", "parameter-estimation", "thermocouple-data", "system-identification", "regularization", "experimental-data-reduction"]
+
+[metadata]
+author_name = "Yasharth Singh"
+author_email = "yasharthsingh1777@gmail.com"
+author_organization = "LifeCare Alliance"
+author_profile = "https://www.linkedin.com/in/singhyasharth"
+conflicts_of_interest = "None"
+domain = "mathematical-sciences"
+field = "applied-mathematics"
+subfield = "Inverse problems for heat conduction from experimental data"
+category = "Science"
+subcategory = "Applied Mathematics & Scientific Computing"
+tags = ["inverse-problems", "heat-equation", "finite-volume", "levenberg-marquardt", "data-reduction", "sensor-artifacts"]
+expert_time_estimate_hours = 6
+relevant_experience = "Numerical solution of diffusion problems and parameter estimation from laboratory sensor data."
+difficulty_explanation = "Materials and thermal-test laboratories recover conductivity profiles of welded or heat-treated parts from heating experiments, and the raw logs are never as clean as the model: the heater does not deliver its setpoint instantly, separate data loggers keep their own clocks, and every thermocouple reads with its own offset. None of this is announced; each shows only in the data (the heater-face response after a setpoint step, time shifts that line up by logger, and each channel's pre-heating reading). An analyst who fits the textbook heat-conduction model to the logs as written obtains a smooth, plausible profile that is wrong, and nothing in that fit says so; each of those three effects, left out on its own, makes every held-out run fail. The data are synthetic: 2 visible and 8 held-out runs (plus 30 calibration runs that are not shipped), each on a different rod, produced by a seeded fine-grid simulator with realistic noise and rounding, because grading needs the true profile."
+solution_explanation = "The reference zeroes each channel on its pre-heating readings and takes the measurement noise from them, models the heater as following its logged setpoint through a first-order lag with an estimated time constant, allows one constant clock offset per auxiliary logger, and fits log k(x) (piecewise linear on 14 nodes) jointly with the lag and offsets by Levenberg-Marquardt on a 60-cell Crank-Nicolson finite-volume model, with a second-difference smoothness penalty chosen by the discrepancy principle. An independent estimator (piecewise-constant zones, implicit Euler, scipy least_squares) also passes. Other valid strategies exist; the verifier checks only the reported profile."
+verification_explanation = "The verifier collects only /app/estimate.py and runs it on 8 held-out runs as an unprivileged user that cannot read the truth, with 10 CPU minutes per run. Each run is scored with its own fine-grid simulator on two gates: relative RMS error of the reported k on the report grid (at most 0.10), and RMS error of the thermocouple temperatures that profile predicts for a hidden, faster validation heating schedule (at most 0.03 K). At least 7 of 8 runs must pass both. The reference's worst held-out run is 0.052 and 0.018 K (30 calibration seeds: 0.050 and 0.020 K), and the independent estimator's is 0.061 and 0.016 K, so both correct routes have at least 1.5x headroom on each gate. Leaving out the heater lag, the logger clock offsets or the per-channel zero fails all 8 runs. Reward is binary with per-test CTRF and a metrics.json of every run's numbers."
+
+[verifier]
+timeout_sec = 7200.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 14400.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

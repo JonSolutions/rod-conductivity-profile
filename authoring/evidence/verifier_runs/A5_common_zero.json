@@ -1,0 +1,50 @@
+{
+ "runs": {
+  "run01": {
+   "passed": false,
+   "k_error": 0.07621227936881433,
+   "pred_rmse": 0.04840469121587641
+  },
+  "run02": {
+   "passed": false,
+   "k_error": 0.08913160031068015,
+   "pred_rmse": 0.06667474072502959
+  },
+  "run03": {
+   "passed": false,
+   "k_error": 0.043821121621409394,
+   "pred_rmse": 0.03994325308158673
+  },
+  "run04": {
+   "passed": false,
+   "k_error": 0.02933086204856845,
+   "pred_rmse": 0.06462556919149022
+  },
+  "run05": {
+   "passed": false,
+   "k_error": 0.09952899595982938,
+   "pred_rmse": 0.05407046149979719
+  },
+  "run06": {
+   "passed": false,
+   "k_error": 0.030239924477452943,
+   "pred_rmse": 0.04801732250000465
+  },
+  "run07": {
+   "passed": false,
+   "k_error": 0.04837842849599489,
+   "pred_rmse": 0.04107533232850451
+  },
+  "run08": {
+   "passed": false,
+   "k_error": 0.061682609891895245,
+   "pred_rmse": 0.13291786384548762
+  }
+ },
+ "passed": 0,
+ "required": 7,
+ "tolerances": {
+  "k_error": 0.08,
+  "pred_rmse_K": 0.03
+ }
+}

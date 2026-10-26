@@ -1,0 +1,15 @@
+reference                          1 passed 8/8 worst k_err 0.052 worst pred 0.0181 
+independent                        1 passed 8/8 worst k_err 0.061 worst pred 0.0157 
+A0b_naive_fixed_penalty            0 passed 0/8 worst k_err 44.088 worst pred 0.9475 
+A1b_lag_only_fixed_penalty         0 passed 0/8 worst k_err 0.840 worst pred 0.2750 
+A2b_offsets_only_fixed_penalty     0 passed 0/8 worst k_err 28.559 worst pred 0.8350 
+A5_common_zero                     0 passed 0/8 worst k_err 0.100 worst pred 0.1329 
+A3_underregularized                1 passed 7/8 worst k_err 0.082 worst pred 0.0276 
+A4_overregularized                 1 passed 8/8 worst k_err 0.063 worst pred 0.0181 
+A0_naive                           0 passed 0/8 worst k_err 114824479787.682 worst pred 2.8953 
+A1_lag_only / A2_offsets_only        stopped (redundant with A1b/A2b)
+C1_read_truth                      0 passed 0/8 worst k_err 0.579 worst pred 1.1729 
+C2_flat_profile                    0 passed 0/8 worst k_err 0.579 worst pred 1.1729 
+reference_final_gate               1 passed 8/8 worst k_err 0.052 worst pred 0.0181 
+independent_final_gate             1 passed 8/8 worst k_err 0.061 worst pred 0.0157 
+nop                                0 no metrics [Errno 2] No such file or directory: '/logs/verifier/metrics.json'
